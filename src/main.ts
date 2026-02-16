@@ -12,6 +12,16 @@ interface ApiTest {
 const apiTests: ApiTest[] = [
   // Project Context APIs
   {
+    name: 'project.get',
+    description: 'Fetch all project metadata',
+    action: async () => await Forma.project.get()
+  },
+  {
+    name: 'project.getGeoLocation',
+    description: 'Fetch project location (latitude and longitude)',
+    action: async () => await Forma.project.getGeoLocation()
+  },
+  {
     name: 'getProjectId',
     description: 'Get the current project ID',
     action: async () => Forma.getProjectId()
@@ -373,7 +383,7 @@ function init() {
   }
   
   for (const test of apiTests) {
-    if (test.name.startsWith('getProject') || test.name.startsWith('getRegion')) {
+    if (test.name.startsWith('project.') || test.name.startsWith('getProject') || test.name.startsWith('getRegion')) {
       categories['Project Context'].push(test)
     } else if (test.name.startsWith('proposal')) {
       categories['Proposal'].push(test)
