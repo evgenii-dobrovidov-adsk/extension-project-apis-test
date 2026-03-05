@@ -361,7 +361,7 @@ function init() {
   app.innerHTML = `
     <div class="extension-container">
       <h1>Project APIs Test</h1>
-      <p class="subtitle">Test all Forma Project APIs</p>
+      <p class="subtitle">Test all Forma Site Design Project APIs</p>
       <div id="api-tests"></div>
     </div>
   `
